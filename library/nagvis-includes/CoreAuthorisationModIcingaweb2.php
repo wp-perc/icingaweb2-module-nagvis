@@ -57,7 +57,12 @@ class CoreAuthorisationModIcingaweb2 extends CoreAuthorisationModule
         // RoleMgmt - manage
         // Action - perform - *
 
-        if ($this->auth->hasPermission('nagvis/edit')) {
+        // If a user has edit permissions, it can edit the same maps he can view
+        if ($this->auth->hasPermission('nagvis/edit') && isset($perms['Map']['view'])) {
+            $perms['Map']['edit'] = $perms['Map']['view'];
+        }
+
+        if ($this->auth->hasPermission('nagvis/admin')) {
             $perms['ManageShapes']      = array('manage' => array('*' => true));
             $perms['ManageBackgrounds'] = array('manage' => array('*' => true));
             $perms['Overview']['edit']  = array('*' => true);
@@ -65,9 +70,6 @@ class CoreAuthorisationModIcingaweb2 extends CoreAuthorisationModule
             $perms['Map']['edit']   = array('*' => true);
             $perms['Map']['manage'] = array('*' => true);
             $perms['Map']['editHtml'] = array('*' => true);
-        }
-
-        if ($this->auth->hasPermission('nagvis/admin')) {
             $perms['MainCfg'] = array('edit' => array('*' => true));
         }
 
