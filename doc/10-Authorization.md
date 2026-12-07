@@ -5,8 +5,8 @@
 Name            | Description
 ----------------|------------
 nagvis/overview | NagVis general overview
-nagvis/edit     | Modify existing NagVis maps allowed by the map filter
-nagvis/admin    | Edit all maps, manage maps and shared resources, and edit global configuration
+nagvis/edit     | Modify objects on existing NagVis maps allowed by the map filter
+nagvis/admin    | Edit all maps and map options, manage maps and shared resources, and edit global configuration
 
 ## Restrictions
 
@@ -19,6 +19,14 @@ for creating, importing, renaming, and deleting maps requires `nagvis/admin`.
 Map management, shared shapes and backgrounds, overview
 editing, map HTML editing, and main configuration editing require `nagvis/admin`.
 Administrators do not also need `nagvis/edit` to edit maps.
+
+Changing map options, such as the background image, also requires `nagvis/admin`.
+NagVis permissions cannot separate map options from map objects, so this module
+rejects those requests itself, through the `init.inc.php` file loaded by the
+[PHP code integration](02-Installation.md), and hides the "Map Options" menu
+entry from editors. Editors can still use "Modify view"
+to change the current view or save it to their personal settings, but cannot
+save it to the map.
 
 NagVis's worldmap "save as new map" operation checks map editing permission
 rather than map creation permission. Editors can therefore still clone editable

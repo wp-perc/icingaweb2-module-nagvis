@@ -33,7 +33,7 @@ foreach (Config::module('nagvis')->getSection('menu') as $name => $caption) {
 
 $this->providePermission(
     'nagvis/edit',
-    $this->translate('Modify NagVis maps allowed by the map filter')
+    $this->translate('Modify objects on NagVis maps allowed by the map filter')
 );
 
 $this->providePermission(
