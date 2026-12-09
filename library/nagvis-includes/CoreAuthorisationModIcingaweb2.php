@@ -60,6 +60,10 @@ class CoreAuthorisationModIcingaweb2 extends CoreAuthorisationModule
         // If a user has edit permissions, it can edit the same maps he can view
         if ($this->auth->hasPermission('nagvis/edit') && isset($perms['Map']['view'])) {
             $perms['Map']['edit'] = $perms['Map']['view'];
+            // TODO: Remove the following line when upgrading to Nagvis 1.10.6+
+            // This is required to allow storing of the changes made via the HTML editor. While it grants
+            // permission on all maps, the Map/edit permission limits its scope, making it safe.
+            $perms['Map']['editHtml'] = array('*' => true);
         }
 
         if ($this->auth->hasPermission('nagvis/admin')) {

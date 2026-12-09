@@ -16,9 +16,15 @@ nagvis/map/filter | Comma-separated set of case insensitive map name patterns (w
 
 Editors can modify existing maps and their objects. The map-management dialog
 for creating, importing, renaming, and deleting maps requires `nagvis/admin`.
-Map management, shared shapes and backgrounds, overview
-editing, map HTML editing, and main configuration editing require `nagvis/admin`.
+Map management, shared shapes and backgrounds, overview editing, and main
+configuration editing require `nagvis/admin`.
 Administrators do not also need `nagvis/edit` to edit maps.
+
+NagVis 1.9.49 requires `Map/editHtml` on `*` to save any object, including
+hosts and lines. The module grants it to editors who can edit at least one map.
+This does not expand which maps they can edit, but it does allow them to add
+HTML or JavaScript to objects on those maps. Only grant `nagvis/edit` to users
+you trust to add content that can run in a map viewer's browser.
 
 Changing map options, such as the background image, also requires `nagvis/admin`.
 NagVis permissions cannot separate map options from map objects, so this module
